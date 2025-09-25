@@ -1,0 +1,1400 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Slot Booking - MOKO</title>
+  <link rel="shortcut icon" type="image/png" href="assets/images/logos/favicon.svg" />
+  <link rel="stylesheet" href="assets/libs/owl.carousel/dist/assets/owl.carousel.min.css">
+  <link rel="stylesheet" href="assets/libs/aos-master/dist/aos.css">
+  <link rel="stylesheet" href="assets/css/styles.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    /* Global Styles */
+    body {
+      font-family: 'Poppins', 'Arial', sans-serif;
+      background-color: #f8f9fa;
+    }
+
+    /* Slot Booking Section */
+    .slot-booking-section {
+      padding: 80px 0;
+      background: linear-gradient(135deg, #1a1a1a 0%, #2c3e50 100%);
+      color: #fff;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .slot-booking-section::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: url('assets/images/backgrounds/bg-cta.webp');
+      opacity: 0.3;
+      z-index: 0;
+    }
+
+    .slot-booking-container {
+      max-width: 1000px;
+      margin: 0 auto;
+      background: #fff;
+      border-radius: 20px;
+      padding: 50px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+      color: #333;
+      position: relative;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .slot-booking-container::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 100%;
+      height: 100%;
+      background: url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cGF0aCBkPSJNMCwwIEwxMDAsMCBMMTAwLDEwMCBMMCwxMDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0icmdiYSgwLCAxMjMsIDI1NSwgMC4wNSkiIHN0cm9rZS13aWR0aD0iMSIvPjwvc3ZnPg==');
+      opacity: 0.1;
+      z-index: -1;
+    }
+
+    .slot-booking-container h2 {
+      font-size: 2.8rem;
+      text-align: center;
+      margin-bottom: 40px;
+      color: #1a1a1a;
+      position: relative;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+    }
+
+    .slot-booking-container h2::after {
+      content: '';
+      display: block;
+      width: 80px;
+      height: 4px;
+      background: #c1ff76;
+      margin: 15px auto 0;
+      border-radius: 2px;
+    }
+
+    /* Form Styling */
+    #slot-booking-form {
+      position: relative;
+    }
+
+    .form-section {
+      margin-bottom: 40px;
+      padding-bottom: 30px;
+      border-bottom: 1px solid #eaeaea;
+      position: relative;
+    }
+
+    .form-section:last-child {
+      border-bottom: none;
+    }
+
+    .form-section-title {
+      font-size: 1.5rem;
+      margin-bottom: 25px;
+      color: #2c3e50;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+    }
+
+    .form-section-title i {
+      margin-right: 12px;
+      background: #c1ff76;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-size: 1.8rem;
+    }
+
+    .form-group {
+      margin-bottom: 25px;
+      position: relative;
+    }
+
+    .form-group label {
+      font-weight: 500;
+      margin-bottom: 10px;
+      display: block;
+      color: #444;
+      font-size: 1.05rem;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 15px 20px;
+      border: 2px solid #e1e5eb;
+      border-radius: 12px;
+      font-size: 1rem;
+      transition: all 0.3s ease;
+      background-color: #f9fbfd;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: #007bff;
+      outline: none;
+      box-shadow: 0 5px 15px rgba(0, 123, 255, 0.1);
+      background-color: #fff;
+    }
+
+    .form-group textarea {
+      resize: vertical;
+      min-height: 120px;
+    }
+
+    /* Checkbox Group Styling */
+    .checkbox-group {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 15px;
+      margin-top: 15px;
+    }
+
+    .checkbox-item {
+      display: flex;
+      align-items: center;
+      padding: 12px 15px;
+      background-color: #f8f9fa;
+      border-radius: 10px;
+      transition: all 0.3s ease;
+      border: 2px solid #e9ecef;
+    }
+
+    .checkbox-item:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+      border-color: #caff76;
+    }
+
+    .checkbox-item input[type="checkbox"] {
+      margin-right: 12px;
+      width: 18px;
+      height: 18px;
+      accent-color: #c1ff76;
+    }
+
+    .checkbox-item label {
+      margin-bottom: 0;
+      cursor: pointer;
+      font-weight: 500;
+    }
+
+    /* Calendar Styling */
+    .calendar-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 30px;
+      margin-bottom: 20px;
+    }
+
+    .calendar {
+      flex: 1;
+      min-width: 320px;
+      background: #f9f9f9;
+      padding: 25px;
+      border-radius: 15px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+      border: 1px solid #eaeaea;
+    }
+
+    .calendar-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .calendar-header button {
+      background: #c1ff76;
+      color: white;
+      border: none;
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .calendar-header button:hover {
+      transform: scale(1.1);
+      box-shadow: 0 5px 15px rgba(17, 22, 27, 0.3);
+    }
+
+    .calendar-header span {
+      font-weight: 600;
+      font-size: 1.2rem;
+      color: #c1ff76;
+    }
+
+    .calendar-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 8px;
+    }
+
+    .calendar-day-header {
+      padding: 10px;
+      text-align: center;
+      font-weight: 600;
+      color: #6c757d;
+      font-size: 0.9rem;
+    }
+
+    .calendar-day {
+      padding: 12px;
+      text-align: center;
+      cursor: pointer;
+      border-radius: 10px;
+      background: #fff;
+      border: 2px solid #e9ecef;
+      transition: all 0.3s ease;
+      font-weight: 500;
+    }
+
+    .calendar-day.booked {
+      background: #ff4757;
+      color: #fff;
+      cursor: not-allowed;
+      border-color: #ff4757;
+    }
+
+    .calendar-day.available:hover {
+      background: #c1ff76;
+      color: #fff;
+      transform: translateY(-3px);
+      box-shadow: 0 5px 15px rgba(0, 123, 255, 0.2);
+    }
+
+    .calendar-day.selected {
+      background: #c1ff76;
+      color: #fff;
+      border-color: #c1ff76;
+      box-shadow: 0 5px 15px rgba(0, 123, 255, 0.2);
+    }
+
+    .calendar-day.disabled {
+      color: #999;
+      background-color: #f0f0f0;
+      pointer-events: none;
+      /* disables click events */
+      opacity: 0.5;
+    }
+
+
+    /* Time Slots Styling */
+    .time-slots-container {
+      flex: 1;
+      min-width: 250px;
+    }
+
+    .time-slots-title {
+      font-weight: 600;
+      margin-bottom: 15px;
+      color: #2c3e50;
+      font-size: 1.1rem;
+    }
+
+    .time-slots {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+      gap: 12px;
+    }
+
+    .time-slot {
+      padding: 15px 10px;
+      border: 2px solid #e9ecef;
+      border-radius: 12px;
+      cursor: pointer;
+      background: #fff;
+      transition: all 0.3s ease;
+      text-align: center;
+      font-weight: 500;
+    }
+
+    .time-slot:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    }
+
+    .time-slot.selected {
+      background: #c1ff76;
+      color: #fff;
+      border-color: #c1ff76;
+      box-shadow: 0 5px 15px rgba(0, 123, 255, 0.2);
+    }
+
+    .time-slot.disabled {
+      background: #e9ecef;
+      color: #6c757d;
+      cursor: not-allowed;
+    }
+
+    /* File Upload Styling */
+    .file-upload-container {
+      position: relative;
+    }
+
+    .file-upload-label {
+      display: block;
+      padding: 15px 20px;
+      background-color: #f8f9fa;
+      border: 2px dashed #dee2e6;
+      border-radius: 12px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .file-upload-label:hover {
+      border-color: #c1ff76;
+      background-color: #e8f4ff;
+    }
+
+    .file-upload-label i {
+      margin-right: 8px;
+      color: #c1ff76;
+    }
+
+    /* Submit Button Styling */
+    .submit-btn-container {
+      margin-top: 40px;
+      text-align: center;
+      position: relative;
+    }
+
+    .submit-btn {
+      display: inline-block;
+      padding: 18px 50px;
+      background: #c1ff76;
+      color: #fff;
+      border: none;
+      border-radius: 50px;
+      font-size: 1.2rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 10px 20px rgba(8, 11, 13, 0.3);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .submit-btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+      transition: all 0.6s ease;
+    }
+
+    .submit-btn:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 25px rgba(17, 20, 23, 0.4);
+    }
+
+    .submit-btn:hover::before {
+      left: 100%;
+    }
+
+    /* Error Styling */
+    .error {
+      color: #ff4757;
+      font-size: 0.9rem;
+      margin-top: 8px;
+      display: none;
+      font-weight: 500;
+    }
+
+    /* Pan India Note */
+    .pan-india-note {
+      font-size: 0.95rem;
+      color: #6c757d;
+      margin-top: 15px;
+      text-align: center;
+      padding: 12px;
+      background-color: #e8f4ff;
+      border-radius: 10px;
+      border-left: 4px solid #c1ff76;
+    }
+
+    /* Terms Styling */
+    .terms-container {
+      display: flex;
+      align-items: flex-start;
+      padding: 20px;
+      background-color: #f8f9fa;
+      border-radius: 12px;
+      margin-top: 20px;
+    }
+
+    .terms-container input[type="checkbox"] {
+      margin-right: 15px;
+      margin-top: 4px;
+      width: 20px;
+      height: 20px;
+      accent-color: #c1ff76;
+    }
+
+    .terms-container label {
+      margin-bottom: 0;
+      font-weight: 500;
+      color: #495057;
+    }
+
+    .terms-container a {
+      color: #c1ff76;
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+
+    .terms-container a:hover {
+      color: #c1ff76;
+      text-decoration: underline;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 992px) {
+      .slot-booking-container {
+        padding: 30px;
+      }
+
+      .calendar-container {
+        flex-direction: column;
+      }
+
+      .checkbox-group {
+        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      }
+    }
+
+    @media (max-width: 768px) {
+      .slot-booking-container {
+        padding: 20px;
+        border-radius: 15px;
+      }
+
+      .slot-booking-container h2 {
+        font-size: 2.2rem;
+      }
+
+      .calendar {
+        min-width: 100%;
+      }
+
+      .checkbox-group {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Animation for form sections */
+    .form-section {
+      animation: fadeIn 0.6s ease forwards;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Custom radio and checkbox styling */
+    input[type="checkbox"],
+    input[type="radio"] {
+      width: 20px;
+      height: 20px;
+    }
+
+    /* WhatsApp Button Styles */
+    .whatsapp-chat-btn {
+      position: fixed;
+      left: 32px;
+      bottom: 30px;
+      z-index: 9999;
+      background: #c1ff76;
+      /* Green background */
+      color: #111111;
+      /* Black icon color */
+      border-radius: 50%;
+      box-shadow: 0 8px 32px rgba(18, 140, 126, 0.18), 0 2px 10px rgba(18, 140, 126, 0.10);
+      width: 64px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: box-shadow 0.2s, transform 0.2s, background 0.2s;
+      text-decoration: none;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      font-size: 2.2rem;
+      border: 2.5px solid transparent;
+      background-clip: padding-box;
+      overflow: visible;
+    }
+
+    /* WhatsApp Icon (Initially Black) */
+    .whatsapp-chat-btn .fa-whatsapp {
+      color: black;
+      /* Icon is black initially */
+      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.12));
+    }
+
+    /* Hover Effect: Background Black, Icon White */
+    .whatsapp-chat-btn:hover {
+      box-shadow: 0 12px 40px rgba(18, 140, 126, 0.28);
+      transform: scale(1.09);
+      background: #111111;
+      /* Background turns black */
+    }
+
+    .whatsapp-chat-btn:hover .fa-whatsapp {
+      color: white;
+      /* Icon turns white when hovered */
+    }
+
+    .whatsapp-chat-btn::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      padding: 0.5px;
+      background: #c1ff76;
+      /* Green background */
+      z-index: -1;
+      transition: background 0.2s;
+    }
+
+    /* Hover Effect on the Pseudo-Element (Background Change) */
+    .whatsapp-chat-btn:hover::before {
+      background: #111111;
+      /* Black background on hover */
+    }
+
+    /* Tooltip Styling */
+    .whatsapp-tooltip {
+      opacity: 0;
+      visibility: hidden;
+      position: absolute;
+      left: 110%;
+      bottom: 50%;
+      transform: translateY(50%);
+      background: rgba(17, 17, 17, 0.7);
+      color: #c1ff76;
+      padding: 0.5em 1em;
+      border-radius: 8px;
+      font-size: 1rem;
+      white-space: nowrap;
+      box-shadow: 0 2px 8px rgba(199, 246, 240, 0.18);
+      transition: opacity 0.2s;
+      backdrop-filter: blur(6px);
+      border: 2px solid;
+    }
+
+    /* Tooltip Visibility on Hover */
+    .whatsapp-chat-btn:hover .whatsapp-tooltip {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    /* Media Query for Smaller Screens */
+    @media (max-width: 576px) {
+      .whatsapp-chat-btn {
+        left: 12px;
+        bottom: 29px;
+        width: 58px;
+        height: 58px;
+        font-size: 1.5rem;
+      }
+
+      .whatsapp-tooltip {
+        font-size: 0.9rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Header -->
+  <header class="header border-4 border-primary border-top position-fixed start-0 top-0 w-100">
+    <div class="container">
+      <div class="header-wrapper d-flex align-items-center justify-content-between">
+        <div class="logo">
+          <a href="index.html" class="logo-white">
+            <img src="assets/images/logos/logo-white.png" alt="logo" class="img-fluid-logo">
+          </a>
+          <a href="index.html" class="logo-dark">
+            <img src="assets/images/logos/logo-dark.png" alt="logo" class="img-fluid-logo">
+          </a>
+        </div>
+        <div class="d-flex align-items-center gap-4">
+
+          <div class="btn-group">
+            <button
+              class="btn btn-secondary toggle-menu round-45 p-2 d-flex align-items-center justify-content-center bg-white rounded-circle"
+              type="button" data-bs-toggle="dropdown" data-bs-auto-close="true" aria-expanded="false">
+              <iconify-icon icon="solar:hamburger-menu-line-duotone" class="menu-icon fs-8 text-dark"></iconify-icon>
+            </button>
+            <ul class="dropdown-menu dropdown-menu-end p-4">
+              <div class="d-flex flex-column gap-6">
+                <div class="hstack justify-content-between border-bottom pb-6">
+                  <p class="mb-0 fs-5 text-dark">Menu</p>
+                  <button type="button" class="btn-close opacity-75" aria-label="Close"></button>
+                </div>
+                <div class="d-flex flex-column gap-3">
+                  <ul class="header-menu list-unstyled mb-0 d-flex flex-column gap-2">
+                    <li class="header-item">
+                      <a href="index.html" aria-current="true"
+                        class="header-link hstack gap-2 fs-7 fw-bold text-dark"><img
+                          src="assets/images/svgs/secondary-leaf.svg" alt="" width="20" height="20"
+                          class="img-fluid animate-spin">Home</a>
+                    </li>
+                    <li class="header-item">
+                      <a href="about-us.html" class="header-link hstack gap-2 fs-7 fw-bold text-dark"><img
+                          src="assets/images/svgs/secondary-leaf.svg" alt="" width="20" height="20"
+                          class="img-fluid animate-spin">About</a>
+                    </li>
+                    <li class="header-item">
+                      <a href="services.html" class="header-link hstack gap-2 fs-7 fw-bold text-dark"><img
+                          src="assets/images/svgs/secondary-leaf.svg" alt="" width="20" height="20"
+                          class="img-fluid animate-spin">Services</a>
+                    </li>
+                    <li class="header-item">
+                      <a href="projects.html" class="header-link hstack gap-2 fs-7 fw-bold text-dark"><img
+                          src="assets/images/svgs/secondary-leaf.svg" alt="" width="20" height="20"
+                          class="img-fluid animate-spin">Projects</a>
+                    </li>
+                    <!-- <li class="header-item">
+                      <a href="blog.html" class="header-link hstack gap-2 fs-7 fw-bold text-dark"><img
+                          src="assets/images/svgs/secondary-leaf.svg" alt="" width="20" height="20"
+                          class="img-fluid animate-spin">Blog</a>
+                    </li> -->
+                    <li class="header-item">
+                      <a href="Slot-Booking.html" class="header-link active hstack gap-2 fs-7 fw-bold text-dark"><img
+                          src="assets/images/svgs/secondary-leaf.svg" alt="" width="20" height="20"
+                          class="img-fluid animate-spin">Slot-Booking</a>
+                    </li>
+                    <li class="header-item">
+                      <a href="contact.html" class="header-link hstack gap-2 fs-7 fw-bold text-dark"><img
+                          src="assets/images/svgs/secondary-leaf.svg" alt="" width="20" height="20"
+                          class="img-fluid animate-spin">Contact</a>
+                    </li>
+                  </ul>
+                  <!-- <div class="hstack gap-3">
+                    <a href="sign-in.html"
+                      class="btn btn-outline-light fs-6 bg-white px-3 py-2 text-dark w-50 hstack justify-content-center">Sign
+                      In</a>
+                    <a href="sign-up.html"
+                      class="btn btn-dark text-white fs-6 bg-dark px-3 py-2 w-50 hstack justify-content-center">Sign
+                      Up</a>
+                  </div> -->
+                </div>
+                <div>
+                  <a class="text-dark" href="tel:+91-9429650320">+91 9429650320</a>&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;
+                  <a class="fs-8 text-dark fw-bold" href="mailto:mokoframes@gmail.com">mokoframes@gmail.com</a>
+                </div>
+              </div>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+
+  <!--  Page Wrapper -->
+  <div class="page-wrapper overflow-hidden">
+
+    <!--  Banner Section -->
+    <section class="banner-section banner-inner-section position-relative overflow-hidden d-flex align-items-end"
+      style="background-image: url(assets/images/backgrounds/blog-banner.jpg);">
+      <div class="container">
+        <div class="d-flex flex-column gap-4 pb-5 pb-xl-10 position-relative z-1">
+          <div class="row align-items-center">
+            <div class="col-xl-4">
+              <div class="d-flex align-items-center gap-4" data-aos="fade-up" data-aos-delay="100"
+                data-aos-duration="1000">
+                <img src="assets/images/svgs/primary-leaf.svg" alt="" class="img-fluid animate-spin">
+                <p class="mb-0 text-white fs-5 text-opacity-70">Excited to <span class="text-primary">begin something
+                    amazing?</span>Get in touch, we'd love to connect with you!</p>
+              </div>
+            </div>
+          </div>
+          <div class="d-flex align-items-end gap-3" data-aos="fade-up" data-aos-delay="200" data-aos-duration="1000">
+            <h1 class="mb-0 fs-16 text-white lh-1">Slot Booking</h1>
+            <a href="javascript:void(0)" class="p-1 ps-7 bg-primary rounded-pill">
+              <span class="bg-white round-52 rounded-circle d-flex align-items-center justify-content-center">
+                <iconify-icon icon="lucide:arrow-up-right" class="fs-8 text-dark"></iconify-icon>
+              </span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <a href="https://wa.me/+919429650320" id="whatsappBtn" class="whatsapp-chat-btn" target="_blank"
+      aria-label="Chat on WhatsApp">
+      <span class="whatsapp-tooltip">Chat with us on WhatsApp</span>
+      <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <!-- Slot Booking Section -->
+    <section class="slot-booking-section">
+      <div class="slot-booking-container" data-aos="fade-up">
+        <h2 class="mb-0 fw-normal">Book Your Creative Session</h2>
+        <form id="slot-booking-form">
+          <!-- Basic Client Details -->
+          <div class="form-section">
+            <h3 class="form-section-title"><i class="fas fa-user-circle"></i> Client Information</h3>
+
+            <div class="form-group">
+              <label for="full-name">Full Name <span style="color: #ff4757;">*</span></label>
+              <input type="text" id="full-name" name="full-name" placeholder="Enter your full name" required>
+              <div class="error" id="full-name-error">Please enter your full name.</div>
+            </div>
+
+            <div class="form-group">
+              <label for="email">Email Address <span style="color: #ff4757;">*</span></label>
+              <input type="email" id="email" name="email" placeholder="your.email@example.com" required>
+              <div class="error" id="email-error">Please enter a valid email address.</div>
+            </div>
+
+            <div class="form-group">
+              <label for="phone">Phone Number <span style="color: #ff4757;">*</span></label>
+              <input type="tel" id="phone" name="phone" placeholder="+91 1234567890" pattern="\+?[1-9]\d{1,14}"
+                required>
+              <div class="error" id="phone-error">Please enter a valid phone number.</div>
+            </div>
+
+            <div class="form-group">
+              <label for="company">Company / Brand Name (Optional)</label>
+              <input type="text" id="company" name="company" placeholder="Your company or brand">
+            </div>
+
+            <div class="form-group">
+              <label for="social-media">Social Media Handle (Optional)</label>
+              <input type="text" id="social-media" name="social-media" placeholder="@yourhandle">
+            </div>
+          </div>
+
+          <!-- Service Selection -->
+          <div class="form-section">
+            <h3 class="form-section-title"><i class="fas fa-camera"></i> Service Selection</h3>
+
+            <div class="form-group">
+              <label>Select Your Service <span style="color: #ff4757;">*</span></label>
+              <div class="checkbox-group">
+                <div class="checkbox-item">
+                  <input type="checkbox" id="service1" name="services" value="Cafe & Restaurant Shoot">
+                  <label for="service1">📸 Cafe & Restaurant Shoot</label>
+                </div>
+
+                <div class="checkbox-item">
+                  <input type="checkbox" id="service2" name="services" value="Interior & Architectural Shoot">
+                  <label for="service2">🏢 Interior & Architectural Shoot</label>
+                </div>
+
+                <div class="checkbox-item">
+                  <input type="checkbox" id="service3" name="services" value="Product Photography & Videography">
+                  <label for="service3">📦 Product Photography & Videography</label>
+                </div>
+
+                <div class="checkbox-item">
+                  <input type="checkbox" id="service4" name="services" value="Model Portfolio / Fashion Shoot">
+                  <label for="service4">👗 Model Portfolio / Fashion Shoot</label>
+                </div>
+
+                <div class="checkbox-item">
+                  <input type="checkbox" id="service5" name="services" value="Content Creator / Influencer Shoot">
+                  <label for="service5">🎥 Content Creator / Influencer Shoot</label>
+                </div>
+
+                <div class="checkbox-item">
+                  <input type="checkbox" id="service6" name="services" value="Podcast / Music Video Shoot">
+                  <label for="service6">🎤 Podcast / Music Video Shoot</label>
+                </div>
+
+                <div class="checkbox-item">
+                  <input type="checkbox" id="service7" name="services" value="Industrial & Corporate Shoot">
+                  <label for="service7">🏭 Industrial & Corporate Shoot</label>
+                </div>
+
+                <div class="checkbox-item">
+                  <input type="checkbox" id="service8" name="services" value="Food & Beverages Shoot">
+                  <label for="service8">🍴 Food & Beverages Shoot</label>
+                </div>
+
+                <div class="checkbox-item">
+                  <input type="checkbox" id="service9" name="services" value="Event / Campaign Coverage">
+                  <label for="service9">🎉 Event / Campaign Coverage</label>
+                </div>
+
+                <div class="checkbox-item">
+                  <input type="checkbox" id="service10" name="services" value="Custom / Other">
+                  <label for="service10">✨ Custom / Other</label>
+                </div>
+              </div>
+
+              <div class="form-group" id="custom-service-details" style="display: none; margin-top: 15px;">
+                <label for="custom-service-text">Please specify your custom requirement</label>
+                <input type="text" id="custom-service-text" name="custom-service-text"
+                  placeholder="Describe your custom service need">
+              </div>
+
+              <div class="error" id="services-error">Please select at least one service.</div>
+            </div>
+          </div>
+
+          <!-- Project Details -->
+          <div class="form-section">
+            <h3 class="form-section-title"><i class="fas fa-clipboard-list"></i> Project Details</h3>
+
+            <div class="form-group">
+              <label for="shoot-type">Shoot Type <span style="color: #ff4757;">*</span></label>
+              <select id="shoot-type" name="shoot-type" required>
+                <option value="" disabled selected>Select Shoot Type</option>
+                <option value="Photoshoot">Photoshoot</option>
+                <option value="Videography">Videography</option>
+                <option value="Both">Both</option>
+              </select>
+              <div class="error" id="shoot-type-error">Please select a shoot type.</div>
+            </div>
+
+            <div class="form-group">
+              <label for="num-items">Number of People / Products <span style="color: #ff4757;">*</span></label>
+              <input type="number" id="num-items" name="num-items" min="1" placeholder="e.g., 5 people or 10 products"
+                required>
+              <div class="error" id="num-items-error">Please enter a valid number.</div>
+            </div>
+
+            <div class="form-group">
+              <label for="shoot-location">Shoot Location <span style="color: #ff4757;">*</span></label>
+              <select id="shoot-location" name="shoot-location" required>
+                <option value="" disabled selected>Select Location</option>
+                <option value="Indoor Studio">Indoor Studio</option>
+                <option value="Client's Location">Client's Location</option>
+                <option value="Outdoor">Outdoor</option>
+                <option value="Other">Other</option>
+              </select>
+              <div class="error" id="shoot-location-error">Please select a shoot location.</div>
+            </div>
+
+            <div class="form-group">
+              <label for="additional-requirements">Additional Requirements</label>
+              <textarea id="additional-requirements" name="additional-requirements"
+                placeholder="e.g., makeup, props, drone, editing, etc."></textarea>
+            </div>
+          </div>
+
+          <!-- Date & Time Selection -->
+          <div class="form-section">
+            <h3 class="form-section-title"><i class="fas fa-calendar-alt"></i> Schedule Your Session</h3>
+
+            <div class="calendar-container">
+              <div class="calendar">
+                <div class="calendar-header">
+                  <button type="button" id="prev-month"><i class="fas fa-chevron-left"></i></button>
+                  <span id="month-year"></span>
+                  <button type="button" id="next-month"><i class="fas fa-chevron-right"></i></button>
+                </div>
+
+                <div class="calendar-grid">
+                  <div class="calendar-day-header">Sun</div>
+                  <div class="calendar-day-header">Mon</div>
+                  <div class="calendar-day-header">Tue</div>
+                  <div class="calendar-day-header">Wed</div>
+                  <div class="calendar-day-header">Thu</div>
+                  <div class="calendar-day-header">Fri</div>
+                  <div class="calendar-day-header">Sat</div>
+                </div>
+
+                <div class="calendar-grid" id="calendar-grid"></div>
+              </div>
+
+              <div class="time-slots-container">
+                <div class="time-slots-title">Available Time Slots</div>
+                <div class="time-slots" id="time-slots">
+                  <!-- Time slots will be populated by JavaScript -->
+                </div>
+              </div>
+            </div>
+
+            <input type="hidden" id="selected-date" name="selected-date" required>
+            <input type="hidden" id="selected-time" name="selected-time" required>
+            <div class="error" id="date-time-error">Please select a date and time slot.</div>
+          </div>
+
+          <!-- File Upload -->
+          <div class="form-section">
+            <h3 class="form-section-title"><i class="fas fa-file-upload"></i> Reference Materials</h3>
+
+            <div class="form-group">
+              <label for="reference-files">Upload Reference Files / Mood Board (Optional, max 20MB)</label>
+              <div class="file-upload-container">
+                <label for="reference-files" class="file-upload-label">
+                  <i class="fas fa-cloud-upload-alt"></i> Choose files or drag them here
+                </label>
+                <input type="file" id="reference-files" name="reference-files" accept=".jpg,.jpeg,.png,.pdf,.doc,.docx"
+                  multiple style="display: none;">
+              </div>
+              <div class="error" id="reference-files-error">File size exceeds 20MB or invalid file type.</div>
+            </div>
+          </div>
+
+          <!-- Location Details -->
+          <div class="form-section">
+            <h3 class="form-section-title"><i class="fas fa-map-marker-alt"></i> Location Information</h3>
+
+            <div class="form-group">
+              <label for="city-state">City & State <span style="color: #ff4757;">*</span></label>
+              <input type="text" id="city-state" name="city-state" placeholder="e.g., Mumbai, Maharashtra" required>
+              <div class="error" id="city-state-error">Please enter city and state.</div>
+            </div>
+
+            <div class="form-group">
+              <label for="shoot-address">Exact Shoot Address / Venue (Optional if undecided)</label>
+              <input type="text" id="shoot-address" name="shoot-address"
+                placeholder="Full address of the shoot location">
+            </div>
+
+            <div class="pan-india-note">
+              <i class="fas fa-info-circle"></i> Available Pan India – We'll bring our expertise to you!
+            </div>
+          </div>
+
+          <!-- Terms & Agreement -->
+          <div class="form-group terms-container">
+            <input type="checkbox" id="terms" name="terms" required>
+            <label for="terms">I agree to the <a href="terms-and-conditions.html" target="_blank">terms & conditions</a>
+              and understand booking is subject to confirmation.</label>
+            <div class="error" id="terms-error">Please agree to the terms & conditions.</div>
+          </div>
+
+          <!-- Submit Button -->
+          <div class="submit-btn-container">
+            <button type="submit" class="submit-btn">
+              <i class="fas fa-paper-plane"></i> Confirm Booking
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- Footer Start from here -->
+    <footer class="footer bg-dark py-5 py-lg-11 py-xl-12">
+      <div class="container">
+        <div class="row justify-content-between">
+          <div class="col-xl-5 mb-8 mb-xl-0">
+            <div class="d-flex flex-column gap-8 pe-xl-5">
+              <!-- Column-1 -->
+              <h2 class="mb-0 text-white">Create something together?</h2>
+              <p class="text-white-50 fs-6 mb-0">We're here to bring your vision to life with stunning photography and
+                creative videography. <br> Reach out — the first step is just a click away.</p>
+              <div class="d-flex flex-column gap-2">
+                <!-- email id -->
+                <a href="mailto:mokoframes@gmail.com" target="_blank" class="link-hover hstack gap-3 text-white fs-5">
+                  <iconify-icon icon="lucide:mail" class="fs-7 text-primary"></iconify-icon>
+                  mokoframes@gmail.com
+                </a>
+                <!-- phone number -->
+                <div class="d-flex flex-wrap gap-4">
+                  <a href="tel:+919429650320" class="link-hover hstack gap-2 text-white fs-5">
+                    <iconify-icon icon="lucide:phone" class="fs-7 text-primary"></iconify-icon>
+                    +91 9429650320
+                  </a>
+                 
+                </div>
+                <!-- address -->
+                <a href="https://maps.app.goo.gl/TDziuHv7JPTetenC6" target="_blank"
+                  class="link-hover hstack gap-3 text-white fs-5">
+                  <iconify-icon icon="lucide:map-pin" class="fs-7 text-primary"></iconify-icon>
+                  Ajwa-Waghodia Road, Vadodara, 390019.
+                </a>
+              </div>
+            </div>
+          </div>
+          <!-- Column-2  -->
+          <div class="col-md-4 col-xl-2 mb-8 mb-xl-0">
+            <ul class="footer-menu list-unstyled mb-0 d-flex flex-column gap-2">
+              <li><a class="link-hover fs-5 text-white" href="index.html">Home</a></li>
+              <li><a class="link-hover fs-5 text-white" href="about-us.html">About</a></li>
+              <li><a class="link-hover fs-5 text-white" id="services" href="services.html">Services</a></li>
+              <li><a class="link-hover fs-5 text-white" href="projects.html">Projects</a></li>
+              <li><a class="link-hover fs-5 text-white active" href="Slot-Booking.html">Slot Booking</a></li>
+              <li><a class="link-hover fs-5 text-white" href="contact.html">Contact</a></li>
+            </ul>
+          </div>
+          <!-- Column-3 -->
+          <div class="col-md-4 col-xl-2 mb-8 mb-xl-0">
+            <ul class="footer-menu list-unstyled mb-0 d-flex flex-column gap-2">
+              <li>
+                <a class="link-hover fs-5 text-white d-flex align-items-center gap-2"
+                  href="Commerical-Shoot-Details.html">
+                  <iconify-icon icon="lucide:chevron-right" class="fs-6 text-primary"></iconify-icon>
+                  Commercial Shoot
+                </a>
+              </li>
+              <li>
+                <a class="link-hover fs-5 text-white d-flex align-items-center gap-2" id="services"
+                  href="Food&Restro-Details.html">
+                  <iconify-icon icon="lucide:chevron-right" class="fs-6 text-primary"></iconify-icon>
+                  Food & Restro Shoot
+                </a>
+              </li>
+              <li>
+                <a class="link-hover fs-5 text-white d-flex align-items-center gap-2"
+                  href="Product-Photography-Details.html">
+                  <iconify-icon icon="lucide:chevron-right" class="fs-6 text-primary"></iconify-icon>
+                  Product Photography
+                </a>
+              </li>
+              <li>
+                <a class="link-hover fs-5 text-white d-flex align-items-center gap-2"
+                  href="Interior-Photography-Details.html">
+                  <iconify-icon icon="lucide:chevron-right" class="fs-6 text-primary"></iconify-icon>
+                  Architectural Shoot
+                </a>
+              </li>
+              <li>
+                <a class="link-hover fs-5 text-white d-flex align-items-center gap-2" href="Model-Shoot-Details.html">
+                  <iconify-icon icon="lucide:chevron-right" class="fs-6 text-primary"></iconify-icon>
+                  Model Portfolio Shoot
+                </a>
+              </li>
+              <li>
+                <a class="link-hover fs-5 text-white d-flex align-items-center gap-2"
+                  href="Content-Creation-Details.html">
+                  <iconify-icon icon="lucide:chevron-right" class="fs-6 text-primary"></iconify-icon>
+                  Content Creator Shoot
+                </a>
+              </li>
+              <li>
+                <a class="link-hover fs-5 text-white d-flex align-items-center gap-2"
+                  href="Industrial-Shoot-Details.html">
+                  <iconify-icon icon="lucide:chevron-right" class="fs-6 text-primary"></iconify-icon>
+                  Industrial Shoot
+                </a>
+              </li>
+              <li>
+                <a class="link-hover fs-5 text-white d-flex align-items-center gap-2" href="Event-shoot-Details.html">
+                  <iconify-icon icon="lucide:chevron-right" class="fs-6 text-primary"></iconify-icon>
+                  Events Shoot
+                </a>
+              </li>
+            </ul>
+          </div>
+          <!-- Column-4  -->
+          <div class="col-md-4 col-xl-2 mb-8 mb-xl-0">
+            <ul class="footer-menu list-unstyled mb-0 d-flex flex-column gap-2">
+              <li>
+                <a class="link-hover fs-5 text-white d-flex align-items-center gap-2"
+                  href="https://youtube.com/@mokoframes?si=3A7YcdWkgznjUxke" target="_blank">
+                  <iconify-icon icon="lucide:youtube" class="fs-7 text-primary"></iconify-icon>
+                  YouTube
+                </a>
+              </li>
+              <li>
+                <a class="link-hover fs-5 text-white d-flex align-items-center gap-2"
+                  href="https://www.instagram.com/mokoframes?igsh=aXNheTJ4MHRhdno4" target="_blank">
+                  <iconify-icon icon="lucide:instagram" class="fs-7 text-primary"></iconify-icon>
+                  Instagram
+                </a>
+              </li>
+              <li>
+                <a class="link-hover fs-5 text-white d-flex align-items-center gap-2"
+                  href="https://www.behance.net/mokoframes" target="_blank">
+                  <iconify-icon icon="mdi:behance" class="fs-7 text-primary"></iconify-icon>
+                  Behance
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <p class="mb-0 text-white text-opacity-70 text-center mt-10">Distributed by <a class="text-white"
+          href="index.html">FrameByFrame - <br> © MOKO copyright 2025</a></p>
+    </footer>
+
+    <div class="get-template hstack gap-2">
+      <button class="btn bg-primary p-2 round-52 rounded-circle hstack justify-content-center flex-shrink-0"
+        id="scrollToTopBtn">
+        <iconify-icon icon="lucide:arrow-up" class="fs-7 text-dark"></iconify-icon>
+      </button>
+    </div>
+
+    <script src="assets/libs/jquery/dist/jquery.min.js"></script>
+    <script src="assets/libs/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/libs/owl.carousel/dist/owl.carousel.min.js"></script>
+    <script src="assets/libs/aos-master/dist/aos.js"></script>
+    <script src="assets/js/custom.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/iconify-icon@1.0.8/dist/iconify-icon.min.js"></script>
+    <script>
+      // Calendar and Time Slot Logic
+      const bookedDates = ['2025-08-25', '2025-08-26']; // Example booked dates
+      const timeSlots = {
+        '2025-08-27': ['1PM–4PM', '5PM–8PM'],
+        '2025-08-28': ['9AM–12PM', '5PM–8PM'],
+        // Add more dates and available slots as needed
+      };
+
+      const calendarGrid = document.getElementById('calendar-grid');
+      const monthYear = document.getElementById('month-year');
+      const prevMonth = document.getElementById('prev-month');
+      const nextMonth = document.getElementById('next-month');
+      const timeSlotsContainer = document.getElementById('time-slots');
+      const selectedDateInput = document.getElementById('selected-date');
+      const selectedTimeInput = document.getElementById('selected-time');
+
+      let currentDate = new Date();
+      let selectedDate = null;
+
+      function renderCalendar() {
+        const year = currentDate.getFullYear();
+        const month = currentDate.getMonth();
+        const firstDay = new Date(year, month, 1).getDay();
+        const lastDate = new Date(year, month + 1, 0).getDate();
+
+        monthYear.textContent = `${currentDate.toLocaleString('default', { month: 'long' })} ${year}`;
+        calendarGrid.innerHTML = '';
+
+        const today = new Date();
+        today.setHours(0, 0, 0, 0); // Normalize to midnight for accurate comparison
+
+        // Add empty cells before first day
+        for (let i = 0; i < firstDay; i++) {
+          const emptyDay = document.createElement('div');
+          emptyDay.classList.add('calendar-day');
+          calendarGrid.appendChild(emptyDay);
+        }
+
+        // Add days
+        for (let i = 1; i <= lastDate; i++) {
+          const dateStr = `${year}-${String(month + 1).padStart(2, '0')}-${String(i).padStart(2, '0')}`;
+          const dayDate = new Date(year, month, i);
+          dayDate.setHours(0, 0, 0, 0);
+
+          const day = document.createElement('div');
+          day.textContent = i;
+          day.classList.add('calendar-day');
+
+          // Disable past dates
+          if (dayDate < today) {
+            day.classList.add('disabled');  // Add disabled style class
+            day.style.cursor = 'not-allowed';  // Optional: show disabled cursor
+          } else if (bookedDates.includes(dateStr)) {
+            day.classList.add('booked');
+            day.style.cursor = 'not-allowed'; // booked dates also not selectable
+          } else {
+            day.classList.add('available');
+            day.addEventListener('click', () => selectDate(dateStr, day));
+          }
+
+          calendarGrid.appendChild(day);
+        }
+      }
+
+      function selectDate(dateStr, element) {
+        selectedDate = dateStr;
+        selectedDateInput.value = dateStr;
+        document.querySelectorAll('.calendar-day').forEach(day => day.classList.remove('selected'));
+        element.classList.add('selected');
+        updateTimeSlots(dateStr);
+      }
+
+      function updateTimeSlots(dateStr) {
+        timeSlotsContainer.innerHTML = '';
+
+        // Helper to parse time like '9AM' or '1PM' into 24h number (e.g. 9, 13)
+        function parseHour(timeStr) {
+          let [hourPart, meridian] = timeStr.match(/(\d+)(AM|PM)/i).slice(1);
+          let hour = parseInt(hourPart, 10);
+          if (meridian.toUpperCase() === 'PM' && hour !== 12) hour += 12;
+          if (meridian.toUpperCase() === 'AM' && hour === 12) hour = 0;
+          return hour;
+        }
+
+        // Check if the date is today
+        const today = new Date();
+        const selectedDateObj = new Date(dateStr);
+        today.setHours(0, 0, 0, 0);
+        selectedDateObj.setHours(0, 0, 0, 0);
+
+        // Current hour in 24h format
+        const currentHour = new Date().getHours();
+
+        // Get available slots or fallback slots
+        const availableSlots = timeSlots[dateStr] || ['9AM–12PM', '1PM–4PM', '5PM–8PM', 'Custom'];
+
+        // Filter slots if date is today based on current time
+        const filteredSlots = availableSlots.filter(slot => {
+          if (slot.toLowerCase() === 'custom') return true; // always show custom slot
+
+          // Parse slot times: e.g. '9AM–12PM'
+          const [startStr, endStr] = slot.split('–');
+          const startHour = parseHour(startStr);
+          const endHour = parseHour(endStr);
+
+          if (selectedDateObj.getTime() === today.getTime()) {
+            // For today, show only slots where endHour is later than currentHour
+            return endHour > currentHour;
+          }
+          // For future dates, show all slots
+          return true;
+        });
+
+        filteredSlots.forEach(slot => {
+          const slotElement = document.createElement('div');
+          slotElement.textContent = slot;
+          slotElement.classList.add('time-slot');
+          slotElement.addEventListener('click', () => {
+            document.querySelectorAll('.time-slot').forEach(s => s.classList.remove('selected'));
+            slotElement.classList.add('selected');
+            selectedTimeInput.value = slot;
+          });
+          timeSlotsContainer.appendChild(slotElement);
+        });
+      }
+
+
+      prevMonth.addEventListener('click', () => {
+        currentDate.setMonth(currentDate.getMonth() - 1);
+        renderCalendar();
+      });
+
+      nextMonth.addEventListener('click', () => {
+        currentDate.setMonth(currentDate.getMonth() + 1);
+        renderCalendar();
+      });
+
+      renderCalendar();
+
+      // Custom Service Logic
+      document.getElementById('service10').addEventListener('change', function () {
+        document.getElementById('custom-service-details').style.display = this.checked ? 'block' : 'none';
+      });
+
+      // File upload styling
+      const fileInput = document.getElementById('reference-files');
+      const fileUploadLabel = document.querySelector('.file-upload-label');
+
+      fileInput.addEventListener('change', function () {
+        if (this.files.length > 0) {
+          fileUploadLabel.innerHTML = `<i class="fas fa-check-circle"></i> ${this.files.length} file(s) selected`;
+          fileUploadLabel.style.borderColor = '#28a745';
+          fileUploadLabel.style.backgroundColor = '#f0fff4';
+        } else {
+          fileUploadLabel.innerHTML = '<i class="fas fa-cloud-upload-alt"></i> Choose files or drag them here';
+          fileUploadLabel.style.borderColor = '#dee2e6';
+          fileUploadLabel.style.backgroundColor = '#f8f9fa';
+        }
+      });
+
+      // Form Validation and Submission
+      document.getElementById('slot-booking-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        let isValid = true;
+
+        // Reset errors
+        document.querySelectorAll('.error').forEach(error => error.style.display = 'none');
+
+        // Validate required fields
+        if (!document.getElementById('full-name').value.trim()) {
+          document.getElementById('full-name-error').style.display = 'block';
+          isValid = false;
+        }
+        if (!document.getElementById('email').value.match(/^[^\s@]+@[^\s@]+\.[^\s@]+$/)) {
+          document.getElementById('email-error').style.display = 'block';
+          isValid = false;
+        }
+        if (!document.getElementById('phone').value.match(/\+?[1-9]\d{1,14}/)) {
+          document.getElementById('phone-error').style.display = 'block';
+          isValid = false;
+        }
+        if (!document.querySelector('input[name="services"]:checked')) {
+          document.getElementById('services-error').style.display = 'block';
+          isValid = false;
+        }
+        if (!document.getElementById('shoot-type').value) {
+          document.getElementById('shoot-type-error').style.display = 'block';
+          isValid = false;
+        }
+        if (!document.getElementById('num-items').value || document.getElementById('num-items').value < 1) {
+          document.getElementById('num-items-error').style.display = 'block';
+          isValid = false;
+        }
+        if (!document.getElementById('shoot-location').value) {
+          document.getElementById('shoot-location-error').style.display = 'block';
+          isValid = false;
+        }
+        if (!document.getElementById('selected-date').value || !document.getElementById('selected-time').value) {
+          document.getElementById('date-time-error').style.display = 'block';
+          isValid = false;
+        }
+        if (!document.getElementById('city-state').value.trim()) {
+          document.getElementById('city-state-error').style.display = 'block';
+          isValid = false;
+        }
+        if (!document.getElementById('terms').checked) {
+          document.getElementById('terms-error').style.display = 'block';
+          isValid = false;
+        }
+
+        // File validation
+        const files = document.getElementById('reference-files').files;
+        for (let file of files) {
+          if (file.size > 20 * 1024 * 1024) {
+            document.getElementById('reference-files-error').style.display = 'block';
+            isValid = false;
+          }
+        }
+
+        if (isValid) {
+          // Simulate form submission (replace with actual backend API call)
+          alert('Thank you for booking with Moko Frames 🎥✨. Our team will confirm your slot shortly!');
+          this.reset();
+          document.getElementById('custom-service-details').style.display = 'none';
+          selectedDateInput.value = '';
+          selectedTimeInput.value = '';
+          timeSlotsContainer.innerHTML = '';
+          fileUploadLabel.innerHTML = '<i class="fas fa-cloud-upload-alt"></i> Choose files or drag them here';
+          fileUploadLabel.style.borderColor = '#dee2e6';
+          fileUploadLabel.style.backgroundColor = '#f8f9fa';
+          document.querySelectorAll('.calendar-day').forEach(day => day.classList.remove('selected'));
+        }
+      });
+
+      // Scroll to Top
+      document.getElementById('scrollToTopBtn').addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    </script>
+</body>
+
+</html>

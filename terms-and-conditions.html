@@ -1,0 +1,479 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Term and Conditions - MOKO</title>
+  <link rel="shortcut icon" type="image/png" href="assets/images/logos/favicon.svg" />
+  <link rel="stylesheet" href="assets/libs/owl.carousel/dist/assets/owl.carousel.min.css">
+  <link rel="stylesheet" href="assets/libs/aos-master/dist/aos.css">
+  <link rel="stylesheet" href="assets/css/styles.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    /* WhatsApp Button Styles */
+    .whatsapp-chat-btn {
+      position: fixed;
+      left: 32px;
+      bottom: 30px;
+      z-index: 9999;
+      background: #c1ff76;
+      /* Green background */
+      color: #111111;
+      /* Black icon color */
+      border-radius: 50%;
+      box-shadow: 0 8px 32px rgba(18, 140, 126, 0.18), 0 2px 10px rgba(18, 140, 126, 0.10);
+      width: 64px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: box-shadow 0.2s, transform 0.2s, background 0.2s;
+      text-decoration: none;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      font-size: 2.2rem;
+      border: 2.5px solid transparent;
+      background-clip: padding-box;
+      overflow: visible;
+    }
+
+    /* WhatsApp Icon (Initially Black) */
+    .whatsapp-chat-btn .fa-whatsapp {
+      color: black;
+      /* Icon is black initially */
+      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.12));
+    }
+
+    /* Hover Effect: Background Black, Icon White */
+    .whatsapp-chat-btn:hover {
+      box-shadow: 0 12px 40px rgba(18, 140, 126, 0.28);
+      transform: scale(1.09);
+      background: #111111;
+      /* Background turns black */
+    }
+
+    .whatsapp-chat-btn:hover .fa-whatsapp {
+      color: white;
+      /* Icon turns white when hovered */
+    }
+
+    .whatsapp-chat-btn::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      padding: 0.5px;
+      background: #c1ff76;
+      /* Green background */
+      z-index: -1;
+      transition: background 0.2s;
+    }
+
+    /* Hover Effect on the Pseudo-Element (Background Change) */
+    .whatsapp-chat-btn:hover::before {
+      background: #111111;
+      /* Black background on hover */
+    }
+
+    /* Tooltip Styling */
+    .whatsapp-tooltip {
+      opacity: 0;
+      visibility: hidden;
+      position: absolute;
+      left: 110%;
+      bottom: 50%;
+      transform: translateY(50%);
+      background: rgba(17, 17, 17, 0.7);
+      color: #c1ff76;
+      padding: 0.5em 1em;
+      border-radius: 8px;
+      font-size: 1rem;
+      white-space: nowrap;
+      box-shadow: 0 2px 8px rgba(199, 246, 240, 0.18);
+      transition: opacity 0.2s;
+      backdrop-filter: blur(6px);
+      border: 2px solid;
+    }
+
+    /* Tooltip Visibility on Hover */
+    .whatsapp-chat-btn:hover .whatsapp-tooltip {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    /* Media Query for Smaller Screens */
+    @media (max-width: 576px) {
+      .whatsapp-chat-btn {
+        left: 12px;
+        bottom: 29px;
+        width: 58px;
+        height: 58px;
+        font-size: 1.5rem;
+      }
+
+      .whatsapp-tooltip {
+        font-size: 0.9rem;
+      }
+    }
+  </style>
+
+</head>
+
+<body>
+
+  <!-- Header -->
+  <header class="header border-4 border-primary border-top position-fixed start-0 top-0 w-100">
+    <div class="container">
+      <div class="header-wrapper d-flex align-items-center justify-content-between">
+        <div class="logo">
+          <a href="index.html" class="logo-white">
+            <img src="assets/images/logos/logo-white.png" alt="logo" class="img-fluid-logo">
+          </a>
+          <a href="index.html" class="logo-dark">
+            <img src="assets/images/logos/logo-dark.png" alt="logo" class="img-fluid-logo">
+          </a>
+        </div>
+        <div class="d-flex align-items-center gap-4">
+
+          <div class="btn-group">
+            <button
+              class="btn btn-secondary toggle-menu round-45 p-2 d-flex align-items-center justify-content-center bg-white rounded-circle"
+              type="button" data-bs-toggle="dropdown" data-bs-auto-close="true" aria-expanded="false">
+              <iconify-icon icon="solar:hamburger-menu-line-duotone" class="menu-icon fs-8 text-dark"></iconify-icon>
+            </button>
+            <ul class="dropdown-menu dropdown-menu-end p-4">
+              <div class="d-flex flex-column gap-6">
+                <div class="hstack justify-content-between border-bottom pb-6">
+                  <p class="mb-0 fs-5 text-dark">Menu</p>
+                  <button type="button" class="btn-close opacity-75" aria-label="Close"></button>
+                </div>
+                <div class="d-flex flex-column gap-3">
+                  <ul class="header-menu list-unstyled mb-0 d-flex flex-column gap-2">
+                    <li class="header-item">
+                      <a href="index.html" aria-current="true"
+                        class="header-link active hstack gap-2 fs-7 fw-bold text-dark"><img
+                          src="assets/images/svgs/secondary-leaf.svg" alt="" width="20" height="20"
+                          class="img-fluid animate-spin">Home</a>
+                    </li>
+                    <li class="header-item">
+                      <a href="about-us.html" class="header-link hstack gap-2 fs-7 fw-bold text-dark"><img
+                          src="assets/images/svgs/secondary-leaf.svg" alt="" width="20" height="20"
+                          class="img-fluid animate-spin">About</a>
+                    </li>
+                    <li class="header-item">
+                      <a href="services.html" class="header-link hstack gap-2 fs-7 fw-bold text-dark"><img
+                          src="assets/images/svgs/secondary-leaf.svg" alt="" width="20" height="20"
+                          class="img-fluid animate-spin">Services</a>
+                    </li>
+                    <li class="header-item">
+                      <a href="projects.html" class="header-link hstack gap-2 fs-7 fw-bold text-dark"><img
+                          src="assets/images/svgs/secondary-leaf.svg" alt="" width="20" height="20"
+                          class="img-fluid animate-spin">Projects</a>
+                    </li>
+                    <!-- <li class="header-item">
+                      <a href="blog.html" class="header-link hstack gap-2 fs-7 fw-bold text-dark"><img
+                          src="assets/images/svgs/secondary-leaf.svg" alt="" width="20" height="20"
+                          class="img-fluid animate-spin">Blog</a>
+                    </li> -->
+                    <!-- <li class="header-item">
+                      <a href="Slot-Booking.html" class="header-link hstack gap-2 fs-7 fw-bold text-dark"><img
+                          src="assets/images/svgs/secondary-leaf.svg" alt="" width="20" height="20"
+                          class="img-fluid animate-spin">Slot-Booking</a>
+                    </li> -->
+                    <li class="header-item">
+                      <a href="contact.html" class="header-link hstack gap-2 fs-7 fw-bold text-dark"><img
+                          src="assets/images/svgs/secondary-leaf.svg" alt="" width="20" height="20"
+                          class="img-fluid animate-spin">Contact</a>
+                    </li>
+                  </ul>
+                  <!-- <div class="hstack gap-3">
+                    <a href="sign-in.html"
+                      class="btn btn-outline-light fs-6 bg-white px-3 py-2 text-dark w-50 hstack justify-content-center">Sign
+                      In</a>
+                    <a href="sign-up.html"
+                      class="btn btn-dark text-white fs-6 bg-dark px-3 py-2 w-50 hstack justify-content-center">Sign
+                      Up</a>
+                  </div> -->
+                </div>
+                <div>
+                  <a class="text-dark" href="tel:+91-9429650320">+91 9429650320</a>&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;
+                  <a class="fs-8 text-dark fw-bold" href="mailto:mokoframes@gmail.com">mokoframes@gmail.com</a>
+                </div>
+              </div>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!--  Page Wrapper -->
+  <div class="page-wrapper overflow-hidden">
+
+    <!--  Banner Section -->
+    <section class="banner-section banner-inner-section position-relative overflow-hidden d-flex align-items-end"
+      style="background-image: url(assets/images/backgrounds/privacy-policy-banner.jpg);">
+      <div class="container">
+        <div class="d-flex flex-column gap-4 pb-5 pb-xl-10 position-relative z-1">
+          <div class="row align-items-center">
+            <div class="col-xl-4">
+              <div class="d-flex align-items-center gap-4" data-aos="fade-up" data-aos-delay="100"
+                data-aos-duration="1000">
+                <img src="assets/images/svgs/primary-leaf.svg" alt="" class="img-fluid animate-spin">
+                <p class="mb-0 text-white fs-5 text-opacity-70">Understand the <span class="text-primary">Rules &
+                    Guidelines</span>Before Using Our Services</p>
+              </div>
+            </div>
+          </div>
+          <div class="d-flex align-items-end gap-3" data-aos="fade-up" data-aos-delay="200" data-aos-duration="1000">
+            <h1 class="mb-0 fs-15 text-white lh-1">Terms & Conditions</h1>
+            <a href="javascript:void(0)" class="p-1 ps-7 bg-primary rounded-pill">
+              <span class="bg-white round-52 rounded-circle d-flex align-items-center justify-content-center">
+                <iconify-icon icon="lucide:arrow-up-right" class="fs-8 text-dark"></iconify-icon>
+              </span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <a href="https://wa.me/+919429650320" id="whatsappBtn" class="whatsapp-chat-btn" target="_blank"
+      aria-label="Chat on WhatsApp">
+      <span class="whatsapp-tooltip">Chat with us on WhatsApp</span>
+      <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <!--  Terms & Conditions Section -->
+    <section class="terms-conditions py-5 py-lg-11">
+      <div class="container">
+        <p class="fs-5 text-dark fw-medium">This Bootstrap Admin Templates Terms of Service <span
+            class="fw-bold">(“Agreement”)</span> is entered into by
+          and between Bootstrap Admin Templates <span class="fw-bold">(“Bootstrap Admin Templates”)</span> and the
+          entity or person placing an order for or
+          accessing the Services <span class="fw-bold">(“Customer”)</span>. This Agreement consists of the terms and
+          conditions set forth below and
+          any Order Form. The <span class="fw-bold">“Effective Date”</span> of this Agreement is the date which is the
+          earlier of (a) Customer’s
+          initial access to the Services through any online provisioning, registration or order process or (b) the
+          Effective Date of the first Order Form. This Agreement will govern Customer’s initial purchase on the
+          Effective Date as well as any future purchases made by Customer that reference this Agreement.
+          Bootstrap Admin Templates may modify this Agreement from time to time as permitted in Section 13.4
+          (Amendment).
+        </p>
+        <p class="fs-5 text-dark fw-medium">Capitalized terms shall have the meanings set forth in Section 1, or in the
+          section where they are first used
+        </p>
+        <h4 class="my-4">1. Definitions</h4>
+        <p class="fs-5 text-dark fw-medium"><span class="fw-bold">1.1 “Authorized Devices”</span> means those mobile,
+          desktop, or other devices with which the Services can be accessed and used.</p>
+        <p class="fs-5 text-dark fw-medium"><span class="fw-bold">1.2 “Content”</span> means code, content, fonts,
+          graphics, designs, documents, or materials created using the Services by Customer and its Users or imported
+          into the Services by Customer and its Users.</p>
+        <p class="fs-5 text-dark fw-medium"><span class="fw-bold">1.3 “Documentation”</span> means the technical
+          materials made available by Bootstrap Admin Templates to Customer and/or its Users in hard copy or electronic
+          form
+          describing the use and operation of the Services.</p>
+        <p class="fs-5 text-dark fw-medium"><span class="fw-bold">1.4 “Services”</span> Bootstrap Admin Templates
+          proprietary
+          web-based products and services, along with downloadable desktop and mobile apps. Each Order Form will
+          identify details of Customer’s Services subscription.</p>
+        <p class="fs-5 text-dark fw-medium"><span class="fw-bold">1.5 “Order Form”</span> means a document signed by
+          both Parties identifying the Enterprise Services to be made available by Bootstrap Admin Templates pursuant to
+          this
+          Agreement.</p>
+        <p class="fs-5 text-dark fw-medium"><span class="fw-bold">1.6 “Packages”or“Components”</span> means add-on
+          modules made available within the Services. Packages and Components may be created by Bootstrap Admin
+          Templates,
+          Customer or other third parties. Packages and Components created by Bootstrap Admin Templates are supported as
+          part
+          of the Services. Bootstrap Admin Templates will use reasonable efforts to support Customer’s use of Packages
+          and
+          Components created by third parties but disclaims all warranties as to such Packages and Components.</p>
+        <p class="fs-5 text-dark fw-medium"><span class="fw-bold">1.7 “User”</span> means an employee, contractor or
+          other individual associated with Customer who has been provisioned by Customer with access to the Services.
+        </p>
+        <p class="fs-5 text-dark fw-medium"><span class="fw-bold">1.8 “Services”</span> means Bootstrap Admin Templates
+          product, web design software, tools, along with downloadable desktop and mobile apps. Each Order Form will
+          identify details of Customer’s subscription to the Services.</p>
+
+
+        <h4 class="my-4">2. License and use rights</h4>
+        <p class="fs-5 text-dark fw-medium"><span class="fw-bold">2.1 Services </span> Bootstrap Admin Templates hereby
+          grants
+          Customer a non-exclusive, non-transferable license during the Term (as defined in Section 12) to: (a) use the
+          Services and to download and install desktop or mobile applications as applicable on the number and type of
+          Authorized Devices solely for Customer’s internal business purposes in accordance with the Documentation,
+          and/or (b) use our SaaS product, hosted systems, design software, tools, and build websites under the
+          Bootstrap Admin Templates.app domain.. The Services are delivered electronically.</p>
+        <p class="fs-5 text-dark fw-medium"><span class="fw-bold">2.2 Provisioning the Services</span>
+          Bootstrap Admin Templates will provide to Customer the necessary passwords, security protocols, policies,
+          network
+          links or connections (“Access Protocols”) to allow Customer and its Users to access the Services as described
+          herein; no other access to the website or servers from which the Services are delivered is permitted. Customer
+          will provision its Users to access and use the features and functions of the Services through the Access
+          Protocols. Customer may select one or more Users to act as administrators and control, manage and use the
+          Services on Customer’s behalf. Customer shall be responsible for all acts and omissions of its Users</p>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Footer Start from here -->
+  <footer class="footer bg-dark py-5 py-lg-11 py-xl-12">
+    <div class="container">
+      <div class="row justify-content-between">
+        <div class="col-xl-5 mb-8 mb-xl-0">
+          <div class="d-flex flex-column gap-8 pe-xl-5">
+            <!-- Column-1 -->
+            <h2 class="mb-0 text-white">Create something together?</h2>
+            <p class="text-white-50 fs-6 mb-0">We're here to bring your vision to life with stunning photography and
+              creative videography. <br> Reach out — the first step is just a click away.</p>
+            <div class="d-flex flex-column gap-2">
+              <!-- email id -->
+              <a href="mailto:mokoframes@gmail.com" target="_blank" class="link-hover hstack gap-3 text-white fs-5">
+                <iconify-icon icon="lucide:mail" class="fs-7 text-primary"></iconify-icon>
+                mokoframes@gmail.com
+              </a>
+              <!-- phone number -->
+              <div class="d-flex flex-wrap gap-4">
+                <a href="tel:+917778056001" class="link-hover hstack gap-2 text-white fs-5">
+                  <iconify-icon icon="lucide:phone" class="fs-7 text-primary"></iconify-icon>
+                  +91 7778056001
+                </a>
+                <a href="tel:+918140210701" class="link-hover hstack gap-2 text-white fs-5">
+                  +91 8140210701
+                </a>
+              </div>
+              <!-- address -->
+              <a href="https://maps.app.goo.gl/TDziuHv7JPTetenC6" target="_blank"
+                class="link-hover hstack gap-3 text-white fs-5">
+                <iconify-icon icon="lucide:map-pin" class="fs-7 text-primary"></iconify-icon>
+                Ajwa-Waghodia Road, Vadodara, 390019.
+              </a>
+            </div>
+          </div>
+        </div>
+        <!-- Column-2  -->
+        <div class="col-md-4 col-xl-2 mb-8 mb-xl-0">
+          <ul class="footer-menu list-unstyled mb-0 d-flex flex-column gap-2">
+            <li><a class="link-hover fs-5 text-white" href="index.html">Home</a></li>
+            <li><a class="link-hover fs-5 text-white" href="about-us.html">About</a></li>
+            <li><a class="link-hover fs-5 text-white" id="services" href="services.html">Services</a></li>
+            <li><a class="link-hover fs-5 text-white" href="projects.html">Projects</a></li>
+            <!-- <li><a class="link-hover fs-5 text-white" href="Slot-Booking.html">Slot Booking</a></li> -->
+            <li><a class="link-hover fs-5 text-white" href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <!-- Column-3 -->
+        <div class="col-md-4 col-xl-2 mb-8 mb-xl-0">
+          <ul class="footer-menu list-unstyled mb-0 d-flex flex-column gap-2">
+            <li>
+              <a class="link-hover fs-5 text-white d-flex align-items-center gap-2"
+                href="Commerical-Shoot-Details.html">
+                <iconify-icon icon="lucide:chevron-right" class="fs-6 text-primary"></iconify-icon>
+                Commercial Shoot
+              </a>
+            </li>
+            <li>
+              <a class="link-hover fs-5 text-white d-flex align-items-center gap-2" id="services"
+                href="Food&Restro-Details.html">
+                <iconify-icon icon="lucide:chevron-right" class="fs-6 text-primary"></iconify-icon>
+                Food & Restro Shoot
+              </a>
+            </li>
+            <li>
+              <a class="link-hover fs-5 text-white d-flex align-items-center gap-2"
+                href="Product-Photography-Details.html">
+                <iconify-icon icon="lucide:chevron-right" class="fs-6 text-primary"></iconify-icon>
+                Product Photography
+              </a>
+            </li>
+            <li>
+              <a class="link-hover fs-5 text-white d-flex align-items-center gap-2"
+                href="Interior-Photography-Details.html">
+                <iconify-icon icon="lucide:chevron-right" class="fs-6 text-primary"></iconify-icon>
+                Architectural Shoot
+              </a>
+            </li>
+            <li>
+              <a class="link-hover fs-5 text-white d-flex align-items-center gap-2" href="Model-Shoot-Details.html">
+                <iconify-icon icon="lucide:chevron-right" class="fs-6 text-primary"></iconify-icon>
+                Model Portfolio Shoot
+              </a>
+            </li>
+            <li>
+              <a class="link-hover fs-5 text-white d-flex align-items-center gap-2"
+                href="Content-Creation-Details.html">
+                <iconify-icon icon="lucide:chevron-right" class="fs-6 text-primary"></iconify-icon>
+                Content Creator Shoot
+              </a>
+            </li>
+            <li>
+              <a class="link-hover fs-5 text-white d-flex align-items-center gap-2"
+                href="Industrial-Shoot-Details.html">
+                <iconify-icon icon="lucide:chevron-right" class="fs-6 text-primary"></iconify-icon>
+                Industrial Shoot
+              </a>
+            </li>
+            <li>
+              <a class="link-hover fs-5 text-white d-flex align-items-center gap-2" href="Event-shoot-Details.html">
+                <iconify-icon icon="lucide:chevron-right" class="fs-6 text-primary"></iconify-icon>
+                Events Shoot
+              </a>
+            </li>
+          </ul>
+        </div>
+        <!-- Column-4  -->
+        <div class="col-md-4 col-xl-2 mb-8 mb-xl-0">
+          <ul class="footer-menu list-unstyled mb-0 d-flex flex-column gap-2">
+            <li>
+              <a class="link-hover fs-5 text-white d-flex align-items-center gap-2"
+                href="https://youtube.com/@mokoframes?si=3A7YcdWkgznjUxke" target="_blank">
+                <iconify-icon icon="lucide:youtube" class="fs-7 text-primary"></iconify-icon>
+                YouTube
+              </a>
+            </li>
+            <li>
+              <a class="link-hover fs-5 text-white d-flex align-items-center gap-2"
+                href="https://www.instagram.com/mokoframes?igsh=aXNheTJ4MHRhdno4" target="_blank">
+                <iconify-icon icon="lucide:instagram" class="fs-7 text-primary"></iconify-icon>
+                Instagram
+              </a>
+            </li>
+            <li>
+              <a class="link-hover fs-5 text-white d-flex align-items-center gap-2"
+                href="https://www.behance.net/mokoframes" target="_blank">
+                <iconify-icon icon="mdi:behance" class="fs-7 text-primary"></iconify-icon>
+                Behance
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <p class="mb-0 text-white text-opacity-70 text-center mt-10">Distributed by <a class="text-white"
+        href="index.html">FrameByFrame - <br> © MOKO copyright 2025</a></p>
+  </footer>
+
+  <div class="get-template hstack gap-2">
+    <button class="btn bg-primary p-2 round-52 rounded-circle hstack justify-content-center flex-shrink-0"
+      id="scrollToTopBtn">
+      <iconify-icon icon="lucide:arrow-up" class="fs-7 text-dark"></iconify-icon>
+    </button>
+  </div>
+
+
+  <script src="assets/libs/jquery/dist/jquery.min.js"></script>
+  <script src="assets/libs/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/libs/owl.carousel/dist/owl.carousel.min.js"></script>
+  <script src="assets/libs/aos-master/dist/aos.js"></script>
+  <script src="assets/js/custom.js"></script>
+  <!-- solar icons -->
+  <script src="https://cdn.jsdelivr.net/npm/iconify-icon@1.0.8/dist/iconify-icon.min.js"></script>
+</body>
+
+</html>
